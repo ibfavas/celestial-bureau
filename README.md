@@ -80,7 +80,6 @@ the evidence. One vermilion mountain seal marks the archive.
 | Restoration, the return view at dusk | Read Mode, the same records without WebGL |
 
 <p align="center">
-  <img src="docs/screenshots/09-mobile-gate.jpg" width="300" alt="The Heavenly Gate on a phone">
   <br>
   <em>Portrait shifts the eye toward the instrument and widens the vertical field of view.</em>
 </p>
