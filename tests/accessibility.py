@@ -4,6 +4,7 @@ from playwright.sync_api import sync_playwright
 import os,sys,json,shutil
 base=os.getenv('BUREAU_URL','http://127.0.0.1:4189/')
 out=Path(os.getenv('BUREAU_CAPTURE_DIR','artifacts/phase4'))
+out.mkdir(parents=True,exist_ok=True)
 src=Path(sys.argv[1]).read_text()
 checks={}
 def audit(name):

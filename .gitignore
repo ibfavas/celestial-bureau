@@ -1,11 +1,25 @@
+# Dependencies and generated output
 node_modules/
 dist/
-.env
-.DS_Store
-graphify-out/
-
+/artifacts/
 __pycache__/
 *.blend[0-9]*
 
-.playwright-mcp/
-.fast/
+# Local settings and tools
+.env
+.env.*
+!.env.example
+.DS_Store
+/.impeccable/
+/.playwright-mcp/
+/.fast/
+/graphify-out/
+
+# Local production notes and verification reports
+/ARCHITECTURE.md
+/ASSET-LIBRARY.md
+/ASSET-MANIFEST.md
+/CONTENT-MAP.md
+/PROGRESS.md
+/FINAL-OPTIMIZATION-REPORT.md
+/PHASE-*-REPORT.md
