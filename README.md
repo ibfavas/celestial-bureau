@@ -171,16 +171,6 @@ WebGL failure paths. A clearance harness samples thousands of camera eye positio
 checks that no surface comes within 18 cm of the lens. Responsive checks cover desktop,
 tablet, phone portrait and a desktop-site approximation on a phone.
 
-## Skills and MCP servers
-
-I keep the agent skills used on this project in [skills/](skills/), with a note on where
-each one was used. The design critique skill shaped the interface passes. The humanizer
-skill was applied to this README. Playwright, through its MCP server and the Python
-library, ran the browser verification. Blender's MCP server was available for the
-instrument work, and the exports were finished with headless Blender scripts in
-[scripts/](scripts/). A local code graph (graphify) is rebuilt on every commit through a
-git hook. Its output stays on my machine and is never pushed.
-
 ## Run locally
 
 You need Node.js and npm. I tested with Node.js 26.14. The web assets are included, so
@@ -220,7 +210,6 @@ celestial-bureau/
   art/                Blender sources for the two instruments
   scripts/            asset export and production build tools
   tests/              route tests and Playwright checks
-  skills/             agent skills used on this project
   docs/screenshots/   the images in this README
 ```
 
