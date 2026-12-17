@@ -1,0 +1,54 @@
+<!doctype html>
+<title>East ridge camera clearance</title>
+<link rel="icon" href="/seal.svg">
+<output>Checking</output>
+<script type="module">
+import * as T from 'three'
+import {palette} from '../src/world/kit.ts'
+import {estate} from '../src/world/estate.ts'
+import {frameAt} from '../src/world/route.ts'
+
+// Check swept eye samples against the real merged triangles, in world space.
+// Include the near plane and pointer displacement in the clearance margin.
+const scene=new T.Scene(), manager=new T.LoadingManager()
+const ready=new Promise(done=>manager.onLoad=done)
+let transit
+const loaded=new Promise(done=>transit=done)
+const ridge=estate(scene,palette(new T.TextureLoader(manager)),transit)
+const state={stage:0,azimuth:0,angle:0,project:2,secured:true,station:null}
+for(const p of [37,46,59,72,86,100])ridge.update(p,state,1,true,false)
+await Promise.all([ready,loaded])
+scene.updateMatrixWorld()
+const samples=[]
+for(const portrait of [true,false])for(let i=3500;i<=10000;i++){
+  const eye=frameAt(i/100,portrait).eye
+  if(!samples.length||eye.distanceTo(samples.at(-1).eye)>.046)samples.push({eye,p:i/100,portrait})
+}
+const hits={},tri=new T.Triangle(),closest=new T.Vector3(),bounds=new T.Box3()
+let triangles=0
+scene.traverse(mesh=>{
+ if(!mesh.isMesh||mesh.material.transparent)return
+ const positions=mesh.geometry.attributes.position,index=mesh.geometry.index
+ const points=[tri.a,tri.b,tri.c]
+ const label=mesh.parent.name||mesh.name
+ const box=new T.Box3().setFromObject(mesh).expandByScalar(.22)
+ const candidates=samples.filter(({eye})=>box.containsPoint(eye))
+ const world=new T.Matrix4()
+ for(let j=0;j<(mesh.isInstancedMesh?mesh.count:1);j++){
+  if(mesh.isInstancedMesh){mesh.getMatrixAt(j,world);world.premultiply(mesh.matrixWorld)}
+  else world.copy(mesh.matrixWorld)
+  for(let i=0;i<(index?.count??positions.count);i+=3){
+   triangles++
+   for(let k=0;k<3;k++)points[k].fromBufferAttribute(positions,index?index.getX(i+k):i+k).applyMatrix4(world)
+   bounds.setFromPoints(points).expandByScalar(.18)
+   for(const {eye,p,portrait} of candidates){
+     if(!bounds.containsPoint(eye))continue
+     const d=tri.closestPointToPoint(eye,closest).distanceTo(eye)
+     if(d<.18&&(!hits[label]||d<hits[label].d))hits[label]={p,portrait,d,eye:eye.toArray()}
+   }
+  }
+ }
+})
+ridge.dispose()
+document.querySelector('output').textContent=JSON.stringify({samples:samples.length,triangles,hits})
+</script>

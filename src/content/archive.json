@@ -1,0 +1,306 @@
+{
+  "profile": {
+    "name": "Mohammad Favas S",
+    "wordmark": "Favas.",
+    "role": "Security Researcher",
+    "kicker": "Security research, SOC & VAPT",
+    "specialties": "SOC | Security Research | VAPT",
+    "location": "Kollam, Kerala, India",
+    "summary": "I research trust boundaries in Python libraries and build tools for application review, detection engineering, and Linux hardening.",
+    "heroIntro": "I reported two vulnerabilities in Python's NLTK library and helped fix both upstream. I also test web applications and APIs, write tools for JavaScript review, and build Wazuh detection and Linux hardening labs.",
+    "tagline": "I combine offensive security research, detection engineering, and Linux hardening.",
+    "quote": "\"Anyone can report a vulnerability. I wanted to know if I could fix one.\"",
+    "contactIntro": "I'm based in Kollam, Kerala, India. For freelance assessments or a security role, you can reach me by email.",
+    "contact": {
+      "email": "favassalam88@gmail.com",
+      "github": "https://github.com/ibfavas",
+      "linkedin": "https://linkedin.com/in/ibfavas",
+      "x": "https://x.com/ibfavas",
+      "instagram": "https://instagram.com/ibfavas",
+      "tryhackme": "https://tryhackme.com/p/ibfavas"
+    }
+  },
+  "siteMeta": {
+    "domain": "https://favas.is-a.dev",
+    "repository": "https://github.com/ibfavas/ibfavas.github.io",
+    "homeTitle": "Mohammad Favas S | SOC, Security Research & VAPT",
+    "projectsTitle": "Security Projects | Mohammad Favas S",
+    "writeupsTitle": "Technical Writeups | Mohammad Favas S",
+    "description": "Mohammad Favas S, application security and SOC analyst. Freelance VAPT tester, author of CVE-2026-12261 and CVE-2026-81723 in NLTK, Wazuh SIEM and CIS-hardened Linux labs.",
+    "resumePath": "/Mohammad-Favas-S-Resume.pdf"
+  },
+  "cves": [
+    {
+      "id": "cve-1",
+      "slug": "cve-2026-12261",
+      "cveId": "CVE-2026-12261",
+      "title": "Cross-Package Resource and Model Poisoning in NLTK Downloader",
+      "weakness": "CWE-284 · Improper Access Control",
+      "affected": "NLTK downloader through 3.9.4",
+      "status": "NLTK 3.10.0 includes PR #3625, authored by ibfavas and merged on 26 June 2026.",
+      "summary": "Installing a malicious or tampered data package could overwrite resources belonging to another package in the same NLTK data directory. Later calls could load the altered models or corpora, even after an interpreter restart.",
+      "contribution": "Authored merged NLTK PR #3625",
+      "prLink": "https://github.com/nltk/nltk/pull/3625",
+      "advisoryLink": "https://nvd.nist.gov/vuln/detail/CVE-2026-12261",
+      "rating": "NVD CVSS 3.1 · 6.5 Medium",
+      "disclosure": "https://www.cve.org/CVERecord?id=CVE-2026-12261"
+    },
+    {
+      "id": "cve-2",
+      "slug": "cve-2026-81723",
+      "cveId": "CVE-2026-81723",
+      "title": "Quadratic CPU Exhaustion in NLTK XML Corpus Reader",
+      "weakness": "CWE-400 · Uncontrolled Resource Consumption",
+      "affected": "NLTK XMLCorpusView before 3.10.3",
+      "status": "Fixed in NLTK 3.10.3. The advisory credits ibfavas as reporter and commit 7808692 lists ibfavas as a co-author.",
+      "summary": "An application that reads an untrusted XML corpus through an affected reader spends quadratic CPU time rescanning an unfinished fragment. The impact is denial of service.",
+      "contribution": "Co-authored NLTK fix 7808692",
+      "prLink": "https://github.com/nltk/nltk/commit/7808692",
+      "advisoryLink": "https://nvd.nist.gov/vuln/detail/CVE-2026-81723",
+      "rating": "VulnCheck CVSS 3.1 · 3.7 Low",
+      "disclosure": "https://github.com/nltk/nltk/security/advisories/GHSA-vp2x-qp44-57v7"
+    }
+  ],
+  "projects": [
+    {
+      "slug": "threat-intel-pipeline",
+      "title": "Threat Intelligence Pipeline & Wazuh Detection Engineering",
+      "category": "Detection Engineering",
+      "subtitle": "Blue Team CTI Automation",
+      "description": "I built a Python and SQLite lab pipeline that collects URLhaus, Feodo Tracker, and AlienVault OTX feeds. A recorded run processed 55,445 feed records, with a scoring snapshot covering 45,024 unique indicators before exporting Wazuh CDB lists verified with wazuh-logtest.",
+      "writeupSlug": "threat-intel-pipeline",
+      "link": "https://github.com/ibfavas/threat-intel-pipeline",
+      "displayOrder": 1,
+      "featured": true
+    },
+    {
+      "slug": "linux-hardening",
+      "title": "Linux Infrastructure Hardening & SIEM Orchestration",
+      "category": "Infrastructure Hardening",
+      "subtitle": "Arch Linux hardening lab",
+      "description": "On an Arch Linux lab endpoint, my remediation work lifted the Wazuh configuration assessment score from 26% to 83%. Recorded snapshots document changes across authentication, mount flags, and kernel settings, with a Dockerized Wazuh manager collecting audit and file-integrity telemetry.",
+      "writeupSlug": "linux-hardening",
+      "link": "https://github.com/ibfavas/arch-linux-wazuh-detection-lab",
+      "displayOrder": 2,
+      "featured": true
+    },
+    {
+      "slug": "peelr",
+      "title": "Peelr",
+      "category": "Security Tooling",
+      "subtitle": "JavaScript Recon & Triage Scanner",
+      "description": "Peelr is a stdlib-only Go tool that inspects local and remote JavaScript files. In v3, its detectors scan real string literals instead of raw regex lines to flag candidate secrets, endpoints, and risky DOM sinks through both a CLI and a local web console with scan diffs.",
+      "writeupSlug": "peelr",
+      "link": "https://github.com/ibfavas/peelr",
+      "displayOrder": 3,
+      "featured": true
+    },
+    {
+      "slug": "siteguard",
+      "title": "SiteGuard",
+      "category": "Web Security",
+      "subtitle": "Website Security Monitoring",
+      "description": "SiteGuard runs 17 scheduled security checks and 30-minute uptime probes with Flask, SQLite, and APScheduler. It stores historical diffs across scans and raises an alert after two consecutive failed probes.",
+      "writeupSlug": "siteguard",
+      "link": "https://github.com/ibfavas/siteguard",
+      "displayOrder": 4,
+      "featured": false
+    },
+    {
+      "slug": "netpulse",
+      "title": "NetPulse",
+      "category": "Network Diagnostics",
+      "subtitle": "Real-Time Network Telemetry HUD",
+      "description": "NetPulse is a Linux network diagnostics dashboard written in Go with Bubble Tea. Concurrent goroutines track gateway latency, DNS resolution timing, packet loss, and interface throughput inside one terminal window.",
+      "writeupSlug": "netpulse",
+      "link": "https://github.com/ibfavas/netpulse",
+      "displayOrder": 5,
+      "featured": false
+    },
+    {
+      "slug": "palm-leaf-curse",
+      "title": "The Palm-Leaf Curse",
+      "category": "Security Labs & CTF",
+      "subtitle": "Local Security & Forensics CTF",
+      "description": "A seven-chapter, single-player CTF packaged with Docker Compose across four local Flask containers. Set in a fictional Kerala archive, the case combines web recon, LSB steganography, SQL injection, IDOR, Vigenere cipher decryption, stored XSS against a headless Chromium admin bot, and deleted-file recovery from an ext2 disk image.",
+      "link": "https://github.com/ibfavas/The-Palm-Leaf-Curse",
+      "displayOrder": 6,
+      "featured": false
+    }
+  ],
+  "certifications": [
+    {
+      "id": "cert-csa",
+      "title": "Certified SOC Analyst (CSA)",
+      "issuer": "EC-Council",
+      "date": "Apr 2026",
+      "evidence": "Credential ECC3194250687",
+      "image": "/assets/ui/cert-csa-1.webp",
+      "thumb": "/assets/ui/cert-csa-1-thumb.webp"
+    },
+    {
+      "id": "cert-docker",
+      "title": "Docker Foundations Professional Certificate",
+      "issuer": "LinkedIn Learning and Docker",
+      "date": "May 2026",
+      "evidence": "Learning path completed",
+      "image": "/assets/ui/cert-docker-1.webp",
+      "thumb": "/assets/ui/cert-docker-1-thumb.webp"
+    },
+    {
+      "id": "cert-isc2",
+      "title": "CC Course Conclusion & Final Assessment",
+      "issuer": "ISC2",
+      "date": "Feb 2026",
+      "evidence": "Completed the ISC2 Certified in Cybersecurity final assessment",
+      "image": "/assets/ui/cert-isc2-1.webp",
+      "thumb": "/assets/ui/cert-isc2-1-thumb.webp",
+      "isCourseAssessmentOnly": true
+    },
+    {
+      "id": "cert-redteam",
+      "title": "Certified IT Infrastructure & Cyber SOC Analyst",
+      "issuer": "RedTeam Hacker Academy",
+      "date": "2025 - 2026",
+      "evidence": "Academy certification program completed",
+      "image": "/assets/ui/cert-redteam-1.webp",
+      "thumb": "/assets/ui/cert-redteam-1-thumb.webp"
+    }
+  ],
+  "timeline": [
+    {
+      "period": "2026 - Present",
+      "title": "VAPT Consultant (Freelance)",
+      "role": "Offensive Security",
+      "description": "Project-based web and API assessments for a Dubai-based consultancy. I scope the assessment, document observed impact with reproduction steps, and retest fixes alongside the engineering team.",
+      "category": "experience"
+    },
+    {
+      "period": "Apr 2024 - Sep 2025",
+      "title": "Freelance Software Developer",
+      "role": "Software & Security Engineering",
+      "description": "Built and deployed web applications with attention to input validation, session handling, API boundaries, and basic monitoring. Reviewed and tested code prior to release to cut exposure without slowing delivery.",
+      "category": "experience"
+    },
+    {
+      "period": "2025 - 2026",
+      "title": "IT Infrastructure & Cyber SOC Analyst",
+      "role": "RedTeam Hacker Academy",
+      "description": "Hands-on training covering SIEM operations, alert triage, incident handling, and Linux defense.",
+      "category": "education"
+    },
+    {
+      "period": "2021 - 2025",
+      "title": "B.Tech in Computer Science & Engineering",
+      "role": "Vidya Academy of Science & Technology",
+      "description": "Undergraduate degree focused on systems engineering, computer networks, and software security. Graduated with a 7.56/10 CGPA.",
+      "category": "education"
+    }
+  ],
+  "writeups": [
+    {
+      "slug": "cve-2026-12261",
+      "title": "CVE-2026-12261: How NLTK's Downloader Let One Package Poison Another's Models",
+      "date": "2026-09-29",
+      "readingTime": "6 min read",
+      "tags": [
+        "CVE",
+        "Vulnerability Research",
+        "NLTK",
+        "Python",
+        "Upstream Fix"
+      ],
+      "summary": "Installing a malicious or tampered data package could overwrite resources belonging to another package in the same NLTK data directory. Later calls could load the altered models or corpora, even after an interpreter restart.",
+      "kind": "CVE Disclosure"
+    },
+    {
+      "slug": "cve-2026-81723",
+      "title": "CVE-2026-81723: Quadratic CPU Exhaustion in NLTK's XML Corpus Reader",
+      "date": "2026-09-29",
+      "readingTime": "6 min read",
+      "tags": [
+        "CVE",
+        "Algorithmic Complexity",
+        "Denial of Service",
+        "NLTK",
+        "Python"
+      ],
+      "summary": "An application that reads an untrusted XML corpus through an affected reader can spend quadratic CPU time rescanning an unfinished fragment. The impact is denial of service.",
+      "kind": "CVE Disclosure"
+    },
+    {
+      "slug": "linux-hardening",
+      "title": "Linux Infrastructure Hardening & SIEM Orchestration",
+      "date": "2026-04-24",
+      "readingTime": "4 min read",
+      "tags": [
+        "Arch Linux",
+        "CIS Benchmark",
+        "Wazuh",
+        "auditd",
+        "Hardening"
+      ],
+      "summary": "On an Arch Linux lab endpoint, the Wazuh configuration assessment rose from 26% to 83%. The snapshots document changes to authentication, mounts and kernel settings. A Docker-based Wazuh manager collects audit and file-integrity events.",
+      "kind": "Engineering Note"
+    },
+    {
+      "slug": "threat-intel-pipeline",
+      "title": "Threat Intel Aggregation & IOC Enrichment Pipeline",
+      "date": "2026-05-01",
+      "readingTime": "12 min read",
+      "tags": [
+        "CTI",
+        "Wazuh",
+        "Python",
+        "Threat Intelligence",
+        "Automation"
+      ],
+      "summary": "A Python and SQLite lab pipeline collects URLhaus, Feodo Tracker and AlienVault OTX feeds. A recorded run processed 55,445 feed records. A scoring snapshot covers 45,024 unique indicators. The lab exports Wazuh CDB lists and validates matches with wazuh-logtest.",
+      "kind": "Engineering Note"
+    },
+    {
+      "slug": "peelr",
+      "title": "Peelr: JavaScript Recon and Triage",
+      "date": "2026-04-01",
+      "readingTime": "5 min read",
+      "tags": [
+        "Go",
+        "Static Analysis",
+        "JavaScript",
+        "Recon",
+        "CLI"
+      ],
+      "summary": "Peelr is a stdlib-only Go tool for JavaScript recon and triage. It inspects local or remote `.js` files, flags candidate secrets, endpoints, risky DOM sinks, and paths, and ships with a CLI, a local web console, and scan diffing.",
+      "kind": "Engineering Note"
+    },
+    {
+      "slug": "siteguard",
+      "title": "SiteGuard: Website Security Monitoring for Small Businesses",
+      "date": "2026-09-29",
+      "readingTime": "4 min read",
+      "tags": [
+        "Python",
+        "Flask",
+        "Security Monitoring",
+        "VAPT"
+      ],
+      "summary": "SiteGuard runs 17 scheduled security checks and 30-minute uptime probes with Flask, SQLite, and APScheduler. It stores scan diffs over time and raises an alert after two consecutive failed probes.",
+      "kind": "Engineering Note"
+    },
+    {
+      "slug": "netpulse",
+      "title": "NetPulse: Real-Time Network Telemetry HUD",
+      "date": "2026-09-28",
+      "readingTime": "3 min read",
+      "tags": [
+        "Go",
+        "TUI",
+        "Networking",
+        "ICMP",
+        "Telemetry"
+      ],
+      "summary": "NetPulse is a Linux network diagnostics dashboard written in Go with Bubble Tea. Concurrent goroutines display gateway latency, DNS timing, packet loss, and interface throughput inside one terminal.",
+      "kind": "Engineering Note"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="theme-color" content="#202723"/>
+<meta name="description" content="Mohammad Favas S · Security research, SOC and VAPT. NLTK upstream fixes, detection engineering and Linux hardening."/>
+<link rel="icon" href="/seal.svg"/>
+<link rel="canonical" href="https://favas.is-a.dev/"/>
+<link rel="preload" as="font" href="/fonts/fraunces.woff2" type="font/woff2" crossorigin/>
+<link rel="stylesheet" href="/src/overture.css"/>
+<title>Mohammad Favas S | SOC, Security Research &amp; VAPT</title>
+</head>
+<body style="margin:0;background:#202723">
+<div id="root"><div id="boot" style="padding:10vw;color:#e5dcc8"><h1>Mohammad Favas S</h1><p>Security Research · SOC · VAPT</p><a style="color:inherit" href="/Mohammad-Favas-S-Resume.pdf">Download résumé</a></div><!--static-read--></div>
+<section id="overture" hidden aria-label="The Celestial Bureau">
+  <nav aria-label="Portfolio shortcuts">
+    <span>Mohammad Favas S<small>Security Researcher</small></span>
+    <a href="/read#research">Research</a>
+    <a download href="/Mohammad-Favas-S-Resume.pdf">Résumé <span aria-hidden="true">↓</span></a>
+    <a href="/read">Read Mode <span aria-hidden="true">→</span></a>
+  </nav>
+  <div class="imprint">
+    <img src="/seal.svg" width="51" height="53" alt="">
+    <div class="film-title" role="heading" aria-level="1">The Celestial Bureau</div>
+    <p>An Archive of Imperfections</p>
+    <i>Nothing is beyond revision.</i>
+  </div>
+  <div class="entry-status" role="status" aria-atomic="true">
+    <span aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>Preparing the archive</b>
+  </div>
+</section>
+<script id="entry-mode">
+{
+  let choice
+  try { choice=localStorage.getItem('bureau-mode') } catch {}
+  const read=location.pathname!=='/' || choice==='read' || (choice!=='explore' && matchMedia('(prefers-reduced-motion: reduce)').matches)
+  if(!read){
+    document.getElementById('overture').hidden=false
+    document.getElementById('root').inert=true
+  }
+  // React removes the boot placeholder on its first commit. Until then the
+  // production HTML can recover even if the entry module never arrives.
+  function recover(){
+    const boot=document.getElementById('boot')
+    if(!boot)return
+    document.getElementById('overture').hidden=true
+    document.getElementById('root').inert=false
+    const portfolio=document.getElementById('static-read')
+    if(portfolio){
+      boot.hidden=true
+      portfolio.hidden=false
+    }
+  }
+  document.querySelector('script[type="module"]')?.addEventListener('error',recover,{once:true})
+  setTimeout(recover,30000)
+}
+</script>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>
