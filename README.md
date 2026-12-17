@@ -76,7 +76,7 @@ the evidence. One vermilion mountain seal marks the archive.
 | The Observatory of Ten Thousand Signals | The Unbroken Wall at raking light |
 | ![Pavilion of Heavenly Crafts](docs/screenshots/06-pavilion-of-crafts.jpg) | ![Library of Forgotten Knowledge](docs/screenshots/07-library.jpg) |
 | The Pavilion of Heavenly Crafts | The Library of Forgotten Knowledge |
-| ![Restoration](docs/screenshots/08-restoration.jpg) | ![Read Mode](docs/screenshots/10-read-mode.jpg) |
+| ![Restoration](docs/screenshots/08-restoration.jpg) | ![Read Mode](docs/screenshots/read-mode.jpg) |
 | Restoration, the return view at dusk | Read Mode, the same records without WebGL |
 
 <p align="center">
