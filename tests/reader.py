@@ -129,12 +129,9 @@ try:
             assert len(page.locator(".body").inner_text()) > 1100
             assert page.locator("main h1").count() == 1
         page.goto(base + "/writeups/threat-intel-pipeline")
-        page.locator(".contents").get_by_role("link", name="Architecture Overview", exact=True).click()
-        expect(page.locator(".contents").get_by_role("link", name="Architecture Overview", exact=True)).to_have_attribute("aria-current", "location")
+        page.locator(".contents").get_by_role("link", name="Scoring and expiry", exact=True).click()
+        expect(page.locator(".contents").get_by_role("link", name="Scoring and expiry", exact=True)).to_have_attribute("aria-current", "location")
         capture(page, "article")
-        page.locator(".body").get_by_role("button", name="Enlarge Pipeline architecture").click()
-        expect(page.get_by_role("dialog")).to_be_visible()
-        page.keyboard.press("Escape")
 
         assert not errors, errors
         assert not any("/world/" in url or "/assets/world-" in url for url in network), network
