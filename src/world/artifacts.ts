@@ -98,7 +98,7 @@ export function instruments(parent:T.Group,m:Finish){
  b.cyl(m.dark,0,.844,0,.423,.094,.39,8)
  b.cyl(m.oxidized,0,1.008,0,.465,.251,.051,8)
  b.ball(m.brass,0,1.164,0,.055)
- const watch=mount('SiteGuard · watch drum')
+ const watch=mount('BCNR · watch drum')
  b.cyl(m.bronze,0,.5,0,.073,.624,.073,12)
  b.cyl(m.jade,0,.524,0,.18,.481,.18,8)
  for(let i=0;i<12;i++){
@@ -158,6 +158,6 @@ export function instruments(parent:T.Group,m:Finish){
  b.box(m.silk,0,.25,-.25,.945,.099,.016)
  b.cyl(m.red,0,.25,-.279,.122,.056,.126,12,0,half)
  b.box(m.brass,0,.25,-.313,.107,.107,.012,0,0,.785)
- mount('The Palm-Leaf Curse · sealed bundle')
+ mount('Threat intelligence · sealed bundle')
  return {parts,hand,lens,drum}
 }

@@ -91,7 +91,7 @@ function Chapter({i,open}:{i:number,open:Open}){
  {i===1&&(<><p>Application security is my primary practice. Detection engineering and host hardening help me assess what a defender can observe and control.</p><button className="primary" onClick={()=>open('disciplines')}>Four disciplines <Icon id="plus"/></button></>)}
  {i===2&&(<><div className="role">The Broken Boundary</div><p>How one NLTK package could change another’s resources, and how I fixed the ownership check upstream.</p><button className="primary" onClick={()=>open('cabinet')}>Inspect CVE-2026-12261 <Icon id="plus"/></button></>)}
  {(i===3||i===4)&&<><p>{projects[i-3].description}</p><a href={'/writeups/'+projects[i-3].slug}>Read the lab notes <Icon id="arrow"/></a></>}
- {i===5&&<><p>Peelr, SiteGuard, NetPulse and The Palm-Leaf Curse, a challenge set in a fictional Kerala archive.</p><a href="/projects">Browse all six projects <Icon id="arrow"/></a></>}
+ {i===5&&<><p>Peelr, BCNR and NetPulse, alongside my threat intelligence and Linux hardening lab work.</p><a href="/projects">Browse all five projects <Icon id="arrow"/></a></>}
  {i===6&&<><p>Technical notes on library trust boundaries, Linux hardening, detection engineering and security tooling.</p><div className="links"><a href="/writeups">Seven writeups</a><a href="/lab">Lab and credentials</a></div></>}
  {i===7&&<><div className="role">Nothing is beyond revision.</div><Contact/></>}</>
 }

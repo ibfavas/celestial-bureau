@@ -63,11 +63,11 @@ with sync_playwright() as pw:
                 for label in ['Original','Next step','Next step','Patched','Next step','Next step','Rotate right']:click(label)
                 expect(page.locator('dialog [aria-live]')).to_contain_text('rejected')
             if p==46:
-                for label in ['Collection','Normalization','Deduplication','Confidence scoring','Wazuh export']:click(label)
+                for label in ['Collection','Normalization','Deduplication','Confidence scoring','Multi-format export']:click(label)
             if p==59:
                 for label in ['Baseline · 26%','Mounts','After · 83%','Kernel']:click(label)
             if p==72:
-                for label in ['SiteGuard','Palm-leaf manuscript','Feed integrator','Defensive model','Peelr','NetPulse']:
+                for label in ['BCNR','Feed integrator','Defensive model','Peelr','NetPulse']:
                     click(label)
                     expect(page.get_by_role('button',name=label,exact=True)).to_have_attribute('aria-pressed','true')
                 click('Rotate left')
@@ -92,7 +92,7 @@ with sync_playwright() as pw:
     for p in [0,46,72,100]:
         jump(p);shot('mobile-'+str(p))
         if p==72:
-            page.locator('.pin').tap();click('SiteGuard');shot('mobile-inspect');click('Close');page.wait_for_selector('dialog',state='detached')
+            page.locator('.pin').tap();click('BCNR');shot('mobile-inspect');click('Close');page.wait_for_selector('dialog',state='detached')
     data['interactionMs']=page.evaluate('timings')
     data['errors']=errors
     save('complete')

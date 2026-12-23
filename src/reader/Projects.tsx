@@ -42,7 +42,7 @@ export function Projects() {
           <p>{pipeline.description}</p>
           <ProjectLinks project={pipeline}/>
         </div>
-        <Figure src="/assets/writeups/threat-intel-pipeline/01-architecture-diagram.webp" alt="Feed ingestion, enrichment and Wazuh export"/>
+        <Figure src="/assets/writeups/threat-intel-pipeline/01-architecture-diagram.webp" alt="Feed ingestion, scoring and export"/>
       </div>
       <div className="project-pair">
         {[linux,peelr].map((p,i)=><article key={p.slug} id={i?'peelr':'wall'}>

@@ -4,11 +4,11 @@ import data from './content/archive.json'
 
 const {projects,writeups,certifications}=data
 const pipeline=[
- ['Collection','URLhaus, Feodo Tracker and AlienVault OTX supplied the feeds. The recorded run processed 55,445 records.'],
- ['Normalization','Each parser maps its feed into the same SQLite schema so the rest of the pipeline can handle indicators consistently.'],
- ['Deduplication','Sightings with the same type and value merge into one indicator. Repeat sightings contribute evidence.'],
- ['Confidence scoring','The scoring snapshot covered 45,024 unique indicators. Recency, source reputation and corroboration inform the ranking.'],
- ['Wazuh export','IP and domain lists become CDB lookups. I verified the resulting rule matches with wazuh-logtest.']
+ ['Collection','URLhaus, Feodo Tracker and AlienVault OTX supply the feeds with per-feed failure isolation.'],
+ ['Normalization','Each parser maps its feed into the same SQLite schema so the rest of the pipeline handles indicators consistently.'],
+ ['Deduplication','Sightings with the same type and value merge into one indicator while independent sources accumulate.'],
+ ['Confidence scoring','Exponential time decay and hard TTL expiry rank active indicators while stale records drop out.'],
+ ['Multi-format export','Allowlisted indicators export atomically as plain, CSV, JSON or STIX 2.1.']
 ]
 const controls=[
  ['Identity','PAM rules and authentication policy govern access to the host.'],
@@ -16,7 +16,7 @@ const controls=[
  ['Kernel','Explicit sysctl settings replace permissive kernel defaults.'],
  ['Visibility','Audit rules and file integrity monitoring send evidence to Wazuh.']
 ]
-const names=['Feed integrator','Defensive model','Peelr','SiteGuard','NetPulse','Palm-leaf manuscript']
+const names=['Feed integrator','Defensive model','Peelr','BCNR','NetPulse']
 function Sources({index}:{index:number}){
  const project=projects[index]
  return <div className="links">
@@ -57,7 +57,7 @@ export function InspectionNotes({chapter,state}:{chapter:number,state:Inspection
    const project=projects[state.project]
    return <><div className="eyebrow">Workshop · Project index</div>
     <h2>Instrument bench</h2>
-    <div className="instrument-index" role="group" aria-label="Projects">{[2,4,3,5,0,1].map((i,n)=>
+    <div className="instrument-index" role="group" aria-label="Projects">{[2,4,3,0,1].map((i,n)=>
      <button key={i} aria-pressed={state.project===i} onClick={()=>set({project:i,angle:0})}>
       <span aria-hidden="true">0{n+1}</span>{names[i]}
      </button>)}</div>

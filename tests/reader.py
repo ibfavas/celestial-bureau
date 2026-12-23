@@ -91,7 +91,7 @@ try:
         nav.get_by_role("link", name="Projects", exact=True).click()
         expect(nav.get_by_role("link", name="Projects", exact=True)).to_have_attribute("aria-current", "location")
         capture(page, "projects")
-        figure = page.get_by_role("button", name="Enlarge Feed ingestion, enrichment and Wazuh export")
+        figure = page.get_by_role("button", name="Enlarge Feed ingestion, scoring and export")
         figure.click()
         expect(page.get_by_role("dialog").get_by_role("link", name="Open original")).to_be_visible()
         page.keyboard.press("Escape")

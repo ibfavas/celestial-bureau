@@ -60,7 +60,7 @@ with sync_playwright() as pw:
     page.goto(url+'#observatory');settle(46)
     page.wait_for_function('()=>performance.getEntriesByType("resource").some(r=>r.name.endsWith("transit.glb"))')
     open_pin()
-    for label in ['Collection','Normalization','Deduplication','Confidence scoring','Wazuh export']:
+    for label in ['Collection','Normalization','Deduplication','Confidence scoring','Multi-format export']:
         button(label).click()
         expect(page.locator('dialog h3')).to_have_text(label)
     button('Rotate right').click()
@@ -78,11 +78,11 @@ with sync_playwright() as pw:
     # Activate the instrument itself rather than the projected button.
     page.mouse.click(853,280)
     page.wait_for_selector('dialog.station[open]')
-    for label in ['SiteGuard','NetPulse','Palm-leaf manuscript','Feed integrator','Defensive model','Peelr']:
+    for label in ['BCNR','NetPulse','Feed integrator','Defensive model','Peelr']:
         button(label).click()
         expect(button(label)).to_have_attribute('aria-pressed','true')
         expect(page.locator('dialog a[href^="https://github.com/ibfavas/"]')).to_have_count(1)
-        expect(page.locator('dialog a[href^="/writeups/"]')).to_have_count(int(label!='Palm-leaf manuscript'))
+        expect(page.locator('dialog a[href^="/writeups/"]')).to_have_count(1)
         if label=='NetPulse':
             button('Rotate left').click()
             capture('diagnostic')
@@ -120,7 +120,7 @@ with sync_playwright() as pw:
         chapter(name,p)
         capture('mobile-'+name)
         open_pin(True)
-        if name=='workshop':button('SiteGuard').tap();capture('mobile-inspect')
+        if name=='workshop':button('BCNR').tap();capture('mobile-inspect')
         button('Close').tap()
         page.wait_for_selector('dialog',state='detached')
         print('touch',name,flush=True)

@@ -7,7 +7,7 @@
     "specialties": "SOC | Security Research | VAPT",
     "location": "Kollam, Kerala, India",
     "summary": "I research trust boundaries in Python libraries and build tools for application review, detection engineering, and Linux hardening.",
-    "heroIntro": "I reported two vulnerabilities in Python's NLTK library and helped fix both upstream. I also test web applications and APIs, write tools for JavaScript review, and build Wazuh detection and Linux hardening labs.",
+    "heroIntro": "I reported two vulnerabilities in Python's NLTK library and helped fix both upstream. I also test web applications and APIs, write Go and Python security tools, and build Linux hardening labs.",
     "tagline": "I combine offensive security research, detection engineering, and Linux hardening.",
     "quote": "\"Anyone can report a vulnerability. I wanted to know if I could fix one.\"",
     "contactIntro": "I'm based in Kollam, Kerala, India. For freelance assessments or a security role, you can reach me by email.",
@@ -64,10 +64,10 @@
   "projects": [
     {
       "slug": "threat-intel-pipeline",
-      "title": "Threat Intelligence Pipeline & Wazuh Detection Engineering",
+      "title": "Threat Intelligence Pipeline",
       "category": "Detection Engineering",
-      "subtitle": "Blue Team CTI Automation",
-      "description": "I built a Python and SQLite lab pipeline that collects URLhaus, Feodo Tracker, and AlienVault OTX feeds. A recorded run processed 55,445 feed records, with a scoring snapshot covering 45,024 unique indicators before exporting Wazuh CDB lists verified with wazuh-logtest.",
+      "subtitle": "Vendor-Agnostic CTI CLI",
+      "description": "A lightweight Python CTI CLI backed by SQLite that ingests URLhaus, Feodo Tracker and AlienVault OTX with per-feed failure isolation. Exponential time-decay scoring and hard TTL expiry feed an allowlisted, SQLite-cached enrichment stage, and exports land atomically as plain, CSV, JSON or STIX 2.1. Offline tip check queries pipe directly from bcnr.",
       "writeupSlug": "threat-intel-pipeline",
       "link": "https://github.com/ibfavas/threat-intel-pipeline",
       "displayOrder": 1,
@@ -89,20 +89,20 @@
       "title": "Peelr",
       "category": "Security Tooling",
       "subtitle": "JavaScript Recon & Triage Scanner",
-      "description": "Peelr is a stdlib-only Go tool that inspects local and remote JavaScript files. In v3, its detectors scan real string literals instead of raw regex lines to flag candidate secrets, endpoints, and risky DOM sinks through both a CLI and a local web console with scan diffs.",
+      "description": "Peelr v1.0.0 is a zero-dependency Go JavaScript security scanner with a CLI and a self-contained offline web UI. It adds stdin pipelines, source map detection, bounded worker concurrency, false-positive reduction, and history diffing, and ships SHA-256 verified installers plus cross-platform releases.",
       "writeupSlug": "peelr",
       "link": "https://github.com/ibfavas/peelr",
       "displayOrder": 3,
       "featured": true
     },
     {
-      "slug": "siteguard",
-      "title": "SiteGuard",
-      "category": "Web Security",
-      "subtitle": "Website Security Monitoring",
-      "description": "SiteGuard runs 17 scheduled security checks and 30-minute uptime probes with Flask, SQLite, and APScheduler. It stores historical diffs across scans and raises an alert after two consecutive failed probes.",
-      "writeupSlug": "siteguard",
-      "link": "https://github.com/ibfavas/siteguard",
+      "slug": "bcnr",
+      "title": "BCNR",
+      "category": "Network Forensics",
+      "subtitle": "Offline PCAP Triage CLI",
+      "description": "BCNR is a zero-dependency Go CLI for offline .pcap and .pcapng triage without libpcap or CGO. Its streaming parser keeps bounded per-flow state, emits aligned terminal tables with Wireshark display filters, and supports --json and deduplicated --iocs output. It benchmarks at ~0.073s for 39,427 packets and ~0.095s for 42,497 packets (36.8 MB) with ~14.3 MB peak RSS.",
+      "writeupSlug": "bcnr",
+      "link": "https://github.com/ibfavas/bcnr",
       "displayOrder": 4,
       "featured": false
     },
@@ -115,16 +115,6 @@
       "writeupSlug": "netpulse",
       "link": "https://github.com/ibfavas/netpulse",
       "displayOrder": 5,
-      "featured": false
-    },
-    {
-      "slug": "palm-leaf-curse",
-      "title": "The Palm-Leaf Curse",
-      "category": "Security Labs & CTF",
-      "subtitle": "Local Security & Forensics CTF",
-      "description": "A seven-chapter, single-player CTF packaged with Docker Compose across four local Flask containers. Set in a fictional Kerala archive, the case combines web recon, LSB steganography, SQL injection, IDOR, Vigenere cipher decryption, stored XSS against a headless Chromium admin bot, and deleted-file recovery from an ext2 disk image.",
-      "link": "https://github.com/ibfavas/The-Palm-Leaf-Curse",
-      "displayOrder": 6,
       "featured": false
     }
   ],
@@ -246,22 +236,22 @@
     {
       "slug": "threat-intel-pipeline",
       "title": "Threat Intel Aggregation & IOC Enrichment Pipeline",
-      "date": "2026-05-01",
+      "date": "2026-12-23",
       "readingTime": "12 min read",
       "tags": [
         "CTI",
-        "Wazuh",
         "Python",
         "Threat Intelligence",
+        "STIX",
         "Automation"
       ],
-      "summary": "A Python and SQLite lab pipeline collects URLhaus, Feodo Tracker and AlienVault OTX feeds. A recorded run processed 55,445 feed records. A scoring snapshot covers 45,024 unique indicators. The lab exports Wazuh CDB lists and validates matches with wazuh-logtest.",
+      "summary": "A vendor-agnostic Python CTI CLI backed by SQLite. It ingests URLhaus, Feodo Tracker and AlienVault OTX with failure isolation, scores indicators with time decay and TTL expiry, caches allowlisted enrichment, and exports plain, CSV, JSON and STIX 2.1.",
       "kind": "Engineering Note"
     },
     {
       "slug": "peelr",
       "title": "Peelr: JavaScript Recon and Triage",
-      "date": "2026-04-01",
+      "date": "2026-12-23",
       "readingTime": "5 min read",
       "tags": [
         "Go",
@@ -270,21 +260,22 @@
         "Recon",
         "CLI"
       ],
-      "summary": "Peelr is a stdlib-only Go tool for JavaScript recon and triage. It inspects local or remote `.js` files, flags candidate secrets, endpoints, risky DOM sinks, and paths, and ships with a CLI, a local web console, and scan diffing.",
+      "summary": "Peelr v1.0.0 is a zero-dependency Go JavaScript security scanner with a CLI and an offline local web UI. It adds stdin pipelines, source map detection, bounded worker concurrency, false-positive reduction, and history diffing.",
       "kind": "Engineering Note"
     },
     {
-      "slug": "siteguard",
-      "title": "SiteGuard: Website Security Monitoring for Small Businesses",
-      "date": "2026-09-29",
+      "slug": "bcnr",
+      "title": "BCNR: Offline PCAP Triage Without libpcap",
+      "date": "2026-12-23",
       "readingTime": "4 min read",
       "tags": [
-        "Python",
-        "Flask",
-        "Security Monitoring",
-        "VAPT"
+        "Go",
+        "PCAP",
+        "Network Forensics",
+        "CLI",
+        "IOC"
       ],
-      "summary": "SiteGuard runs 17 scheduled security checks and 30-minute uptime probes with Flask, SQLite, and APScheduler. It stores scan diffs over time and raises an alert after two consecutive failed probes.",
+      "summary": "BCNR is a zero-dependency Go CLI for offline .pcap and .pcapng triage. It parses in one streaming pass with bounded per-flow state, surfaces Wireshark display filters, and exports JSON and deduplicated IOCs at ~14.3 MB peak RSS.",
       "kind": "Engineering Note"
     },
     {
