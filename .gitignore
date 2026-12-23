@@ -13,7 +13,6 @@ __pycache__/
 /.impeccable/
 /.playwright-mcp/
 /.fast/
-/graphify-out/
 
 # Local production notes and verification reports
 /ARCHITECTURE.md
